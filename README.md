@@ -151,7 +151,26 @@ The nav is defined once in `nav.html` and stamped into all 16 pages automaticall
 
 ### Updating Song Lists
 
-The daily calendar sync on Dopamine also runs `build_songs.py`. This includes
+**Cloud refresh:** GitHub Actions → **Refresh BandHelper Song Lists** → **Run
+workflow** runs all six lists on demand. It also runs daily at 13:17 UTC
+(7:17 AM Central Standard Time / 8:17 AM Central Daylight Time).
+The workflow is `.github/workflows/refresh-songs.yml`.
+
+It tests the builders, refreshes the feeds, checks that changes stay inside
+the generated song regions, and commits only song pages and their caches.
+A failed feed or empty list prevents publishing. It explicitly requests a
+GitHub Pages build, waits for that revision to deploy, and then purges the
+song-page URLs using the existing `CLOUDFLARE_API_TOKEN` repository secret.
+No BandHelper login, calendar webhook, SMTP credential, or new server is needed.
+Even a no-change rerun verifies publication and clears cache so a prior
+deployment/purge failure can be repaired without editing BandHelper.
+
+The Windows calendar sync on Dopamine still also runs `build_songs.py`;
+that task has not been disabled or changed by the cloud workflow.
+The two use the same persisted caches; pushes are never forced.
+Calendar sync and approval consumption are not run by this workflow.
+
+The builder includes
 the official **I Want My MTV** set from
 https://www.bandhelper.com/feed/set_list/YIm52J via `build_mtv_setlist.py`.
 Edit that set in BandHelper, not the generated `BEGIN_MTV_*` regions of
