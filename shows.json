@@ -1887,5 +1887,22 @@
     "private": false,
     "ticket_price": "Free",
     "description": "Catch Live Radio DFW at Sweetwater Grill in Royse City, TX for a Saturday evening of live music. We'll be playing our mix of 70s, 80s, classic rock, and oldies covers across the set. No cover charge, no tickets needed. A solid night out for the Royse City, TX crowd and the surrounding DFW Metroplex communities."
+  },
+  {
+    "date": "2027-03-03",
+    "day_name": "Wed",
+    "day_num": "3",
+    "month": "Mar",
+    "title": "I Want My MTV at The Revel Patio Grill",
+    "venue": "The Revel Patio Grill",
+    "address": "9305 Preston Rd, Frisco, TX 75033, USA",
+    "address_short": "Frisco, TX",
+    "time": "7:30 PM",
+    "maps_url": "https://maps.google.com/?q=The+Revel+Patio+Grill%2C+9305+Preston+Rd%2C+Frisco%2C+TX+75033",
+    "private": false,
+    "ticket_price": "",
+    "page_heading": "I Want My MTV at The Revel Patio Grill",
+    "meta_description": "Live Radio DFW brings I Want My MTV to The Revel Patio Grill in Frisco on Wednesday, March 3, 2027, from 7:30 to 9:30 PM.",
+    "description": "Live Radio DFW brings I Want My MTV to The Revel's Wednesday tribute dinner in Frisco. The five-piece band opens with Dire Straits' \u201cMoney for Nothing\u201d and goes straight into The Buggles' \u201cVideo Killed the Radio Star.\u201d Music runs from 7:30 to 9:30 PM in one continuous set."
   }
 ]

@@ -158,7 +158,7 @@ def build_show_page(show, prev_show=None, next_show=None):
     if ticket_price == "Free":
         price_html = '<span class="show-ticket-price show-price-free">Free</span>'
     else:
-        price_html = f'<span class="show-ticket-price show-price-paid">{ticket_price}</span>'
+        price_html = f'<span class="show-ticket-price show-price-paid">{ticket_price or "Ticket details to come"}</span>'
 
     # Description section. Three states:
     #   1. Approved description present -- render the About This Show block.
@@ -224,7 +224,8 @@ def build_show_page(show, prev_show=None, next_show=None):
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     }
-    if not is_past:
+    if not is_past and ticket_price:
+        # Do not advertise inventory or a price when ticket details are unknown.
         # validFrom per schema.org/Offer: when the offer becomes available.
         # For free, no-ticket shows we don't track a real on-sale date, so we
         # use build time (UTC). This closes a non-critical GSC warning

@@ -105,7 +105,7 @@ def build_full_cards(shows):
         lines.append(f'        </{'a' if not is_private else 'div'}>')
         lines.append(f'        <div class="show-details">')
         ticket_price = s.get("ticket_price", "Free")
-        price_label = "Free" if ticket_price == "Free" else ticket_price
+        price_label = ticket_price or "Ticket details to come"
         price_class = "show-price-free" if ticket_price == "Free" else "show-price-paid"
         price_html = f'<span class="show-ticket-price {price_class}">{price_label}</span>'
         full_date = format_full_date(s["date"])
@@ -160,7 +160,7 @@ def build_compact_cards(shows):
         lines.append(f'        </{'a' if not is_private else 'div'}>')
         lines.append(f'        <div class="show-details">')
         ticket_price = s.get("ticket_price", "Free")
-        price_label = "Free" if ticket_price == "Free" else ticket_price
+        price_label = ticket_price or "Ticket details to come"
         price_class = "show-price-free" if ticket_price == "Free" else "show-price-paid"
         price_html = f'<span class="show-ticket-price {price_class}">{price_label}</span>'
         full_date = format_full_date(s["date"])
